@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS ChatBot - Simple Version</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 50%, #0D47A1 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 800px;
+            height: 80vh;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+        }
+
+        .message.bot {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .message.user {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #4caf50;
+            margin-left: 50px;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: #2E7D32;
+        }
+
+        .send-button {
+            padding: 12px 20px;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .send-button:hover {
+            background: #1B5E20;
+        }
+
+        .send-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .typing {
+            color: #666;
+            font-style: italic;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🎓 CSS ChatBot</h1>
+            <div>AI Assistant for Computing Students Society</div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <strong>👋 Welcome to CSS ChatBot!</strong><br>
+                I'm your AI assistant for the Computing Students Society. I can help you with:
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li>Information about CSS society</li>
+                    <li>Team members and leadership</li>
+                    <li>Events and activities</li>
+                    <li>How to join CSS</li>
+                </ul>
+                <br>
+                <em>Try asking: "What is CSS?" or "Who is the president?"</em>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Ask about Computing Students Society..." maxlength="1000">
+            <button id="sendButton" class="send-button">Send</button>
+        </div>
+    </div>
+
+    <script>
+        class SimpleCSSChatBot {
+            constructor() {
+                this.messageContainer = document.getElementById('chatMessages');
+                this.chatInput = document.getElementById('chatInput');
+                this.sendButton = document.getElementById('sendButton');
+                this.isConnected = false;
+                this.ws = null;
+                
+                this.init();
+            }
+            
+            init() {
+                this.connectWebSocket();
+                this.setupEventListeners();
+            }
+            
+            connectWebSocket() {
+                const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                const wsUrl = `${protocol}//${window.location.host}/api/ws/chat`;
+                
+                try {
+                    this.ws = new WebSocket(wsUrl);
+                    
+                    this.ws.onopen = () => {
+                        this.isConnected = true;
+                        console.log('Connected to CSS ChatBot');
+                        this.updateConnectionStatus('Connected');
+                    };
+                    
+                    this.ws.onmessage = (event) => {
+                        const data = JSON.parse(event.data);
+                        this.handleMessage(data);
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.isConnected = false;
+                        console.log('Disconnected from CSS ChatBot');
+                        this.updateConnectionStatus('Disconnected');
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        console.error('WebSocket error:', error);
+                        this.addMessage('Sorry, there was a connection error. Please refresh the page.', 'bot');
+                    };
+                } catch (error) {
+                    console.error('Failed to connect:', error);
+                    this.addMessage('Unable to connect to the chatbot server. Please refresh the page.', 'bot');
+                }
+            }
+            
+            setupEventListeners() {
+                this.sendButton.addEventListener('click', () => this.sendMessage());
+                this.chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.sendMessage();
+                    }
+                });
+            }
+            
+            sendMessage() {
+                const message = this.chatInput.value.trim();
+                if (!message || !this.isConnected) return;
+                
+                this.addMessage(message, 'user');
+                this.chatInput.value = '';
+                this.sendButton.disabled = true;
+                
+                const payload = {
+                    type: 'start',
+                    payload: {
+                        question: message,
+                        current_url: 'https://computing-student-society.vercel.app/',
+                        instruction: 'You are CSS ChatBot assistant'
+                    }
+                };
+                
+                this.ws.send(JSON.stringify(payload));
+            }
+            
+            handleMessage(data) {
+                if (data.type === 'final_answer') {
+                    this.addMessage(data.payload, 'bot');
+                    this.sendButton.disabled = false;
+                } else if (data.type === 'error') {
+                    this.addMessage('Sorry, there was an error: ' + data.payload, 'bot');
+                    this.sendButton.disabled = false;
+                }
+            }
+            
+            addMessage(text, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}`;
+                messageDiv.innerHTML = text;
+                
+                this.messageContainer.appendChild(messageDiv);
+                this.messageContainer.scrollTop = this.messageContainer.scrollHeight;
+            }
+            
+            updateConnectionStatus(status) {
+                // Optional: Update UI to show connection status
+                console.log('Connection status:', status);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            window.cssBot = new SimpleCSSChatBot();
+        });
+    </script>
+</body>
+</html>

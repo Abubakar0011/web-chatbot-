@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot Setup">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #667eea;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-group .help-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .preview-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .preview-section h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .copy-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .copy-button:hover {
+            background: #218838;
+        }
+
+        .copy-button.copied {
+            background: #6c757d;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list li::before {
+            content: "✅";
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 CSS ChatBot</h1>
+            <p>AN AI Powerd Chat Assistant for CSS</p>
+        </div>
+        
+        <div class="form-container">
+            <div style="text-align: center; padding: 20px;">
+                <h2 style="color: #667eea; margin-bottom: 15px;">🚀 Ready-to-Use CSS Assistant</h2>
+                <p style="font-size: 1.1rem; line-height: 1.6; color: #666; margin-bottom: 25px;">
+                    This chatbot is pre-configured with access to the Computing Students Society website. 
+                    No setup required - just start chatting!
+                </p>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: left;">
+                    <h3 style="color: #333; margin-bottom: 15px;">📚 Available Knowledge Sources:</h3>
+                    <ul style="margin: 0; padding-left: 20px; color: #555;">
+                        <li>Computing Students Society (computing-student-society.vercel.app)</li>
+                        <li>Department Information</li>
+                        <li>Team & Member Details</li>
+                        <li>Events & Activities</li>
+                        <li>Projects & Initiatives</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="features-list">
+                <li>Instant access to CSS info</li>
+                <li>AI-powered intelligent responses</li>
+                <li>No configuration needed</li>
+                <li>Real-time answers to CSS questions</li>
+                <li>Easy website integration</li>
+                <li>Mobile-friendly interface</li>
+            </div>
+            
+            <div class="button-group">
+                <a href="/simple-chat" class="btn btn-primary" style="flex: 2;">🎨 Try CSS Assistant</a>
+                <button type="button" class="btn btn-secondary" onclick="showIntegration()">📋 Get Embed Code</button>
+            </div>
+            
+            <div class="preview-section" id="integrationSection" style="display: none;">
+                <h3>📋 Website Integration</h3>
+                <p>Add this single line to any website to enable the CSS Assistant:</p>
+                
+                <div class="code-block" id="integrationCode">
+&lt;script src="https://your-domain.com/embed/simple-widget.js"&gt;&lt;/script&gt;
+                </div>
+                <button class="copy-button" onclick="copyToClipboard()">Copy Code</button>
+                
+                <h3 style="margin-top: 25px;">🚀 Deployment Steps</h3>
+                <ol style="margin: 15px 0; padding-left: 20px;">
+                    <li style="margin: 8px 0;">Deploy this chatbot to your hosting service</li>
+                    <li style="margin: 8px 0;">Update the script URL with your domain</li>
+                    <li style="margin: 8px 0;">Add the script tag to any website</li>
+                    <li style="margin: 8px 0;">Users can now ask CSS questions! 🎉</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showIntegration() {
+            const integrationSection = document.getElementById('integrationSection');
+            integrationSection.style.display = 'block';
+            integrationSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function copyToClipboard() {
+            const codeText = document.getElementById('integrationCode').textContent;
+            navigator.clipboard.writeText(codeText.trim()).then(() => {
+                const button = document.querySelector('.copy-button');
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
